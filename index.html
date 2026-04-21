@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鯨夏藝起看海去・新興志工墾丁行</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocean-deep: #0a2a4a;
+    --ocean-mid: #1a5276;
+    --ocean-bright: #2e86c1;
+    --ocean-light: #5dade2;
+    --sky: #aed6f1;
+    --foam: #eaf4fc;
+    --sand: #fdf6e3;
+    --sand-dark: #e8d5a3;
+    --gold: #d4ac0d;
+    --gold-light: #f9e79f;
+    --white: #ffffff;
+    --text-dark: #1a1a2e;
+    --text-mid: #2c3e50;
+    --accent-coral: #e74c3c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--foam);
+    font-family: 'Noto Sans TC', sans-serif;
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    background: linear-gradient(160deg, var(--ocean-deep) 0%, var(--ocean-mid) 40%, var(--ocean-bright) 75%, var(--ocean-light) 100%);
+    padding: 64px 40px 80px;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 60%, rgba(93,173,226,.25) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(46,134,193,.20) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  /* wave SVG at bottom */
+  .hero-wave {
+    position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    height: 60px;
+    overflow: hidden;
+  }
+  .hero-wave svg { display: block; width: 100%; height: 60px; }
+
+  /* animated bubbles */
+  .bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,.08);
+    animation: rise 8s ease-in infinite;
+  }
+  .bubble:nth-child(1)  { width:18px; height:18px; left:10%; animation-delay:0s;   animation-duration:7s; }
+  .bubble:nth-child(2)  { width:10px; height:10px; left:25%; animation-delay:2s;   animation-duration:9s; }
+  .bubble:nth-child(3)  { width:24px; height:24px; left:60%; animation-delay:1s;   animation-duration:6s; }
+  .bubble:nth-child(4)  { width:14px; height:14px; left:80%; animation-delay:3.5s; animation-duration:8s; }
+  .bubble:nth-child(5)  { width: 8px; height: 8px; left:45%; animation-delay:0.5s; animation-duration:10s;}
+
+  @keyframes rise {
+    0%   { transform: translateY(200px); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: .6; }
+    100% { transform: translateY(-300px); opacity: 0; }
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.35);
+    color: var(--gold-light);
+    font-size: 12px;
+    letter-spacing: 4px;
+    padding: 6px 20px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(4px);
+    animation: fadeDown .8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 900;
+    font-size: clamp(36px, 8vw, 64px);
+    color: var(--white);
+    line-height: 1.2;
+    letter-spacing: 2px;
+    animation: fadeDown .8s .1s ease both;
+    text-shadow: 0 4px 24px rgba(0,0,0,.3);
+  }
+
+  .hero-subtitle {
+    font-size: 15px;
+    color: rgba(255,255,255,.75);
+    letter-spacing: 6px;
+    margin-top: 12px;
+    animation: fadeDown .8s .2s ease both;
+  }
+
+  .hero-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.3);
+    color: var(--white);
+    padding: 10px 28px;
+    border-radius: 40px;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    backdrop-filter: blur(6px);
+    animation: fadeDown .8s .3s ease both;
+  }
+  .hero-date span { font-size: 22px; }
+
+  @keyframes fadeDown {
+    from { opacity:0; transform: translateY(-18px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  /* ─── MAIN CONTAINER ─── */
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+
+  /* ─── SECTION TITLE ─── */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 48px 0 28px;
+  }
+  .section-title::before, .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--ocean-light), transparent);
+  }
+  .section-title h2 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ocean-mid);
+    letter-spacing: 6px;
+    white-space: nowrap;
+  }
+
+  /* ─── TIMELINE ─── */
+  .timeline {
+    position: relative;
+    padding-left: 52px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 12px;
+    bottom: 12px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--ocean-bright), var(--ocean-light), var(--sand-dark));
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 32px;
+    animation: slideIn .6s ease both;
+  }
+
+  .tl-item:nth-child(1) { animation-delay: .05s; }
+  .tl-item:nth-child(2) { animation-delay: .12s; }
+  .tl-item:nth-child(3) { animation-delay: .19s; }
+  .tl-item:nth-child(4) { animation-delay: .26s; }
+  .tl-item:nth-child(5) { animation-delay: .33s; }
+  .tl-item:nth-child(6) { animation-delay: .40s; }
+  .tl-item:nth-child(7) { animation-delay: .47s; }
+  .tl-item:nth-child(8) { animation-delay: .54s; }
+
+  @keyframes slideIn {
+    from { opacity:0; transform: translateX(-20px); }
+    to   { opacity:1; transform: translateX(0); }
+  }
+
+  .tl-dot {
+    position: absolute;
+    left: -42px;
+    top: 16px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--ocean-bright);
+    border: 3px solid var(--white);
+    box-shadow: 0 0 0 3px var(--ocean-light);
+    z-index: 2;
+    transition: transform .2s;
+  }
+  .tl-item:hover .tl-dot { transform: scale(1.25); }
+
+  .tl-dot.start { background: var(--ocean-deep); box-shadow: 0 0 0 3px var(--ocean-mid); }
+  .tl-dot.end   { background: var(--gold);       box-shadow: 0 0 0 3px var(--gold-light); }
+
+  .tl-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 20px 24px;
+    box-shadow: 0 2px 16px rgba(26,82,118,.08);
+    border-left: 4px solid var(--ocean-light);
+    transition: box-shadow .25s, transform .25s;
+    cursor: default;
+  }
+  .tl-card:hover {
+    box-shadow: 0 6px 28px rgba(26,82,118,.16);
+    transform: translateY(-2px);
+  }
+  .tl-card.highlight { border-left-color: var(--gold); background: linear-gradient(135deg, #fffdf0, var(--white)); }
+  .tl-card.special   { border-left-color: var(--accent-coral); }
+
+  .tl-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+
+  .tl-time {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ocean-bright);
+    letter-spacing: 1px;
+    background: var(--foam);
+    padding: 2px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .tl-name {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ocean-deep);
+    letter-spacing: 1px;
+  }
+
+  .tl-tag {
+    font-size: 11px;
+    padding: 2px 10px;
+    border-radius: 12px;
+    background: var(--sky);
+    color: var(--ocean-mid);
+    font-weight: 500;
+    letter-spacing: 1px;
+  }
+  .tl-tag.secret { background: #fde8e4; color: #c0392b; }
+  .tl-tag.food   { background: #fef9e7; color: #d68910; }
+  .tl-tag.temple { background: #f4ecf7; color: #7d3c98; }
+
+  .tl-desc {
+    font-size: 14px;
+    color: #5d6d7e;
+    line-height: 1.75;
+    margin-top: 4px;
+  }
+
+  /* ─── INFO CARDS ─── */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 8px;
+  }
+  @media (max-width: 520px) { .info-grid { grid-template-columns: 1fr; } }
+
+  .info-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 22px 24px;
+    box-shadow: 0 2px 16px rgba(26,82,118,.08);
+    border-top: 3px solid var(--ocean-bright);
+  }
+  .info-card.gold-top { border-top-color: var(--gold); }
+
+  .info-card-icon { font-size: 26px; margin-bottom: 8px; }
+  .info-card-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--ocean-bright);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .info-card-value {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--ocean-deep);
+    line-height: 1;
+  }
+  .info-card-note { font-size: 12px; color: #7f8c8d; margin-top: 6px; line-height: 1.5; }
+
+  /* ─── TIPS ─── */
+  .tips-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .tip-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--white);
+    border: 1px solid var(--sky);
+    border-radius: 30px;
+    padding: 8px 16px;
+    font-size: 13px;
+    color: var(--text-mid);
+    box-shadow: 0 1px 6px rgba(0,0,0,.05);
+  }
+  .tip-chip .icon { font-size: 16px; }
+
+  /* ─── SPONSORS ─── */
+  .sponsor-list { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+  .sponsor-item {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    box-shadow: 0 1px 8px rgba(0,0,0,.06);
+    border-left: 3px solid var(--gold);
+  }
+  .sponsor-item .sp-icon { font-size: 22px; flex-shrink: 0; }
+  .sponsor-item .sp-name { font-weight: 700; font-size: 15px; color: var(--ocean-deep); }
+  .sponsor-item .sp-role { font-size: 12px; color: #7f8c8d; }
+  .sponsor-item .sp-gift { font-size: 13px; color: var(--text-mid); margin-top: 4px; }
+
+  /* ─── REGISTRATION ─── */
+  .reg-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(26,82,118,.08);
+    font-size: 13px;
+  }
+  .reg-table th {
+    background: var(--ocean-mid);
+    color: var(--white);
+    padding: 12px 10px;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 1px;
+    font-weight: 500;
+  }
+  .reg-table td {
+    border-bottom: 1px solid #eaf4fc;
+    padding: 14px 10px;
+    text-align: center;
+    color: #7f8c8d;
+    font-size: 12px;
+  }
+  .reg-table tr:last-child td { border-bottom: none; }
+  .reg-table tr:nth-child(odd) td { background: var(--foam); }
+
+  /* ─── SUBSIDY BLOCKS ─── */
+  .subsidy-block {
+    background: var(--white);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 18px rgba(26,82,118,.09);
+  }
+  .volunteer-block { border-top: 4px solid var(--ocean-bright); }
+  .family-block    { border-top: 4px solid var(--gold); }
+
+  .subsidy-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    background: linear-gradient(to right, var(--foam), var(--white));
+    border-bottom: 1px solid #e8f4fc;
+  }
+  .subsidy-icon { font-size: 32px; flex-shrink: 0; }
+  .subsidy-type { font-family: 'Noto Serif TC', serif; font-size: 18px; font-weight: 700; color: var(--ocean-deep); }
+  .subsidy-tagline { font-size: 13px; color: #5d6d7e; margin-top: 2px; }
+  .subsidy-tagline strong { color: var(--ocean-bright); font-size: 15px; }
+  .family-block .subsidy-tagline strong { color: var(--gold); }
+
+  .subsidy-price-tag {
+    margin-left: auto;
+    background: var(--ocean-bright);
+    color: var(--white);
+    font-family: 'Noto Serif TC', serif;
+    font-size: 28px;
+    font-weight: 900;
+    padding: 8px 20px;
+    border-radius: 30px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .family-price { background: var(--gold); }
+
+  .subsidy-body { padding: 20px 24px; }
+  .subsidy-note {
+    font-size: 13px;
+    color: #5d6d7e;
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+  .subsidy-note strong { color: var(--ocean-deep); }
+
+  .subsidy-breakdown {
+    background: var(--foam);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+  }
+
+  .sb-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    font-size: 13px;
+    color: var(--text-mid);
+    border-bottom: 1px dashed #d6eaf8;
+  }
+  .sb-row:last-child { border-bottom: none; }
+  .sb-row.deduct .sb-label { color: #2471a3; }
+  .sb-row.deduct .sb-val { color: #27ae60; font-weight: 600; }
+  .sb-row.total { margin-top: 4px; }
+  .sb-row.total .sb-label { font-weight: 700; color: var(--ocean-deep); font-size: 14px; }
+
+  .sb-val.original { font-weight: 700; color: var(--text-dark); }
+  .sb-val.final {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--ocean-bright);
+  }
+  .sb-val.family-final {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--gold);
+  }
+  .sb-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--ocean-light), transparent);
+    margin: 8px 0;
+  }
+
+  .subsidy-extra {
+    font-size: 12px;
+    color: #7f8c8d;
+    line-height: 1.8;
+    padding-top: 4px;
+    border-top: 1px solid #eaf4fc;
+  }
+
+  /* ─── REG BADGE ─── */
+  .reg-badge {
+    display: inline-block;
+    padding: 7px 20px;
+    border-radius: 24px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+  }
+  .volunteer-badge { background: var(--foam); color: var(--ocean-mid); border: 1px solid var(--sky); }
+  .family-badge    { background: #fef9e7;    color: #9a7d0a;          border: 1px solid var(--sand-dark); }
+
+  .row-num {
+    text-align: center;
+    color: var(--ocean-light);
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ocean-deep);
+    color: rgba(255,255,255,.6);
+    text-align: center;
+    padding: 28px 20px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    line-height: 2;
+  }
+  footer strong { color: var(--white); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+  <div class="bubble"></div><div class="bubble"></div>
+
+  <div class="hero-badge">🐋 &nbsp;國境の南・墾丁&nbsp; 🌊</div>
+  <h1 class="hero-title">鯨夏藝起看海去<br>新興志工墾丁行</h1>
+  <p class="hero-subtitle">享受陽光、海灘與人文藝術的完美旅程</p>
+  <div class="hero-date"><span>📅</span> 2026 年 6 月 26 日（五）・準時出發</div>
+
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,30 C360,60 720,0 1080,30 C1260,45 1380,20 1440,30 L1440,60 L0,60 Z" fill="#eaf4fc"/>
+    </svg>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="container">
+
+  <!-- TIMELINE -->
+  <div class="section-title"><h2>行 程 總 覽</h2></div>
+
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-dot start"></div>
+      <div class="tl-card">
+        <div class="tl-header">
+          <span class="tl-time">08:30</span>
+          <span class="tl-name">高雄出發</span>
+          <span class="tl-tag">集合</span>
+        </div>
+        <p class="tl-desc">準時集合，踏上國境之南的美好旅程。</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card special">
+        <div class="tl-header">
+          <span class="tl-time">上午</span>
+          <span class="tl-name">私房秘境・鯨魚園園區</span>
+          <span class="tl-tag secret">🔒 限定開放</span>
+        </div>
+        <p class="tl-desc">您未曾到過的墾丁私人秘境，僅為本行程特別開放。園區以鯨魚造景為主題，白色鯨魚雕塑沿木棧道排列，搭配歐式建築，充滿南洋異國風情。</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card highlight">
+        <div class="tl-header">
+          <span class="tl-time">午餐</span>
+          <span class="tl-name">山下人家家常菜</span>
+          <span class="tl-tag food">🍽️ 暖食</span>
+        </div>
+        <p class="tl-desc">在地人首推。家常卻不平凡，以新鮮食材烹製出令人回味的家常料理，盡享山野風味。</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-header">
+          <span class="tl-time">下午</span>
+          <span class="tl-name">小灣踏浪・漫步墾丁大街</span>
+          <span class="tl-tag">🌊 海灘</span>
+        </div>
+        <p class="tl-desc">國境之南必去景點，一站滿足您的購物、美食與慢活之旅。小灣弧形貝殼沙灘精緻迷人，設有露天酒吧、陽傘出租及豐富水上活動，毗鄰墾丁大街步行即達。</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-header">
+          <span class="tl-time">下午</span>
+          <span class="tl-name">船帆石</span>
+          <span class="tl-tag">🪨 地標</span>
+        </div>
+        <p class="tl-desc">絕對不能錯過的墾丁著名地標。高約 18 公尺的巨大珊瑚礁石，遠看似啟航帆船，近看神似尼克森頭像。附近有細緻沙灘，適合玩水、浮潛與拍夕陽。</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-header">
+          <span class="tl-time">下午</span>
+          <span class="tl-name">龍磐大草原</span>
+          <span class="tl-tag">🌿 自然</span>
+        </div>
+        <p class="tl-desc">在臺灣南端眺望絕美海岸線。上升石灰岩台地地形，開闊綠色草地瀕臨太平洋，壯觀崩崖與珊瑚礁岩地貌，夜晚還是無光害觀星勝地。</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-header">
+          <span class="tl-time">傍晚</span>
+          <span class="tl-name">車城福安宮</span>
+          <span class="tl-tag temple">🏯 廟宇</span>
+        </div>
+        <p class="tl-desc">香火鼎盛，全臺最大土地公廟，至今已有兩百多年歷史。正殿土地公像全身掛滿金牌，清領時期受乾隆皇帝褒封賜王冠龍袍，是全臺最受榮寵的土地爺。</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot end"></div>
+      <div class="tl-card highlight">
+        <div class="tl-header">
+          <span class="tl-time">15:30</span>
+          <span class="tl-name">返回高雄</span>
+          <span class="tl-tag">🏠 返程</span>
+        </div>
+        <p class="tl-desc">準時返回，帶著滿滿回憶與好心情歸程。</p>
+      </div>
+    </div>
+
+  </div><!-- /timeline -->
+
+  <!-- INFO -->
+  <div class="section-title"><h2>相 關 資 訊</h2></div>
+  <div class="info-grid">
+    <div class="info-card gold-top">
+      <div class="info-card-icon">💰</div>
+      <div class="info-card-label">行程費用</div>
+      <div class="info-card-value">$950</div>
+      <div class="info-card-note">費用已包含精美午餐、旅遊保險以及全程遊覽車資。</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🪪</div>
+      <div class="info-card-label">必備證件</div>
+      <div class="info-card-value" style="font-size:18px;margin-top:4px;">身分證 ＋ 健保卡</div>
+      <div class="info-card-note">請務必隨身攜帶，以備不時之需及保險核對作業。</div>
+    </div>
+  </div>
+
+  <!-- TIPS -->
+  <div style="margin-top: 20px;">
+    <div class="tips-row">
+      <div class="tip-chip"><span class="icon">🦺</span> 請穿著<strong>新興志工隊服</strong>參加</div>
+      <div class="tip-chip"><span class="icon">👟</span> 請穿著舒適輕便服裝及好走的鞋子</div>
+      <div class="tip-chip"><span class="icon">💊</span> 攜帶個人常備藥品</div>
+      <div class="tip-chip"><span class="icon">☀️</span> 記得備妥防曬用品</div>
+      <div class="tip-chip"><span class="icon">🚌</span> 08:30 準時出發，請勿遲到</div>
+    </div>
+  </div>
+
+  <!-- SPONSORS -->
+  <div class="section-title"><h2>特 別 感 謝</h2></div>
+  <div class="sponsor-list">
+    <div class="sponsor-item">
+      <div class="sp-icon">🎗️</div>
+      <div>
+        <div class="sp-name">顧問 李孟芳</div>
+        <div class="sp-role">法頌婚紗董事長</div>
+        <div class="sp-gift">贊助興隆居早餐（每人一份）</div>
+      </div>
+    </div>
+    <div class="sponsor-item">
+      <div class="sp-icon">🍑</div>
+      <div>
+        <div class="sp-name">顧問 鄭明榮</div>
+        <div class="sp-role">漢翔公司主任</div>
+        <div class="sp-gift">贊助當季特產水果</div>
+      </div>
+    </div>
+    <div class="sponsor-item">
+      <div class="sp-icon">⭐</div>
+      <div>
+        <div class="sp-name">顧問 洪志高</div>
+        <div class="sp-role">前上校軍法官</div>
+        <div class="sp-gift">贊助本分局參加志工團費 100 元／人</div>
+      </div>
+    </div>
+    <div class="sponsor-item">
+      <div class="sp-icon">🚔</div>
+      <div>
+        <div class="sp-name">中隊長 蔡依儒</div>
+        <div class="sp-role">補助對象：本分局志工</div>
+        <div class="sp-gift">補助志工團費 350 元／人</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBSIDY BREAKDOWN -->
+  <div class="section-title"><h2>費 用 補 助 說 明</h2></div>
+
+  <!-- 志工補助 -->
+  <div class="subsidy-block volunteer-block">
+    <div class="subsidy-header">
+      <span class="subsidy-icon">🙋</span>
+      <div>
+        <div class="subsidy-type">志工團員</div>
+        <div class="subsidy-tagline">實付費用：<strong>$500 元／人</strong></div>
+      </div>
+      <div class="subsidy-price-tag">$500</div>
+    </div>
+    <div class="subsidy-body">
+      <p class="subsidy-note">行程費用 $950 元，經以下補助後，志工團員實付 <strong>$500 元</strong>：</p>
+      <div class="subsidy-breakdown">
+        <div class="sb-row">
+          <span class="sb-label">行程費用</span>
+          <span class="sb-val original">$950</span>
+        </div>
+        <div class="sb-row deduct">
+          <span class="sb-label">🎗️ 顧問 洪志高（前上校軍法官）贊助</span>
+          <span class="sb-val">－$100</span>
+        </div>
+        <div class="sb-row deduct">
+          <span class="sb-label">🚔 中隊長 蔡依儒 補助</span>
+          <span class="sb-val">－$350</span>
+        </div>
+        <div class="sb-row deduct">
+          <span class="sb-label">🎗️ 顧問 李孟芳（法頌婚紗）贊助興隆居早餐</span>
+          <span class="sb-val">（已含入）</span>
+        </div>
+        <div class="sb-row deduct">
+          <span class="sb-label">🍑 顧問 鄭明榮（漢翔公司）贊助當季特產水果</span>
+          <span class="sb-val">（已含入）</span>
+        </div>
+        <div class="sb-divider"></div>
+        <div class="sb-row total">
+          <span class="sb-label">志工實付金額</span>
+          <span class="sb-val final">$500</span>
+        </div>
+      </div>
+      <p class="subsidy-extra">※ 另享顧問李孟芳贊助之興隆居早餐（每人一份）及顧問鄭明榮贊助之當季特產水果，費用均已由顧問全額支應。</p>
+    </div>
+  </div>
+
+  <!-- 家屬費用 -->
+  <div class="subsidy-block family-block" style="margin-top:18px;">
+    <div class="subsidy-header">
+      <span class="subsidy-icon">👨‍👩‍👧</span>
+      <div>
+        <div class="subsidy-type">眷屬隨行</div>
+        <div class="subsidy-tagline">實付費用：<strong>$950 元／人</strong></div>
+      </div>
+      <div class="subsidy-price-tag family-price">$950</div>
+    </div>
+    <div class="subsidy-body">
+      <p class="subsidy-note">眷屬隨行參加，不適用補助，依原價報名。</p>
+      <div class="subsidy-breakdown">
+        <div class="sb-row">
+          <span class="sb-label">行程費用（含午餐・保險・遊覽車）</span>
+          <span class="sb-val original">$950</span>
+        </div>
+        <div class="sb-divider"></div>
+        <div class="sb-row total">
+          <span class="sb-label">眷屬實付金額</span>
+          <span class="sb-val family-final">$950</span>
+        </div>
+      </div>
+      <p class="subsidy-extra">※ 眷屬可享同等行程待遇（午餐、保險、遊覽車），惟贊助補助僅適用於本分局志工成員。</p>
+    </div>
+  </div>
+
+  <!-- REGISTRATION -->
+  <div class="section-title" style="margin-top:48px;"><h2>線 上 報 名</h2></div>
+
+  <div style="background:var(--white);border-radius:14px;padding:28px 32px;box-shadow:0 2px 16px rgba(26,82,118,.08);border-top:3px solid var(--ocean-bright);text-align:center;">
+    <p style="font-size:14px;color:#5d6d7e;line-height:2;margin-bottom:20px;">
+      請點擊下方按鈕前往 Google 表單線上報名，填寫後資料將自動匯入統計。<br>
+      <span style="font-size:12px;color:#95a5a6;">請務必攜帶身分證與健保卡；有特殊餐食需求請於表單備註欄填寫。</span>
+    </p>
+    <a href="https://forms.gle/g8cx5pfafoPRcaA89" target="_blank"
+       style="display:inline-flex;align-items:center;gap:10px;background:var(--ocean-bright);color:var(--white);font-family:'Noto Sans TC',sans-serif;font-size:16px;font-weight:700;padding:14px 36px;border-radius:12px;text-decoration:none;letter-spacing:2px;box-shadow:0 4px 16px rgba(46,134,193,.35);transition:background .2s;">
+      📝 前往報名表單
+    </a>
+    <p style="margin-top:14px;font-size:11px;color:#b0bec5;font-family:monospace;word-break:break-all;">
+      https://forms.gle/g8cx5pfafoPRcaA89
+    </p>
+  </div>
+
+  <p style="text-align:center;font-size:13px;color:#7f8c8d;margin-top:24px;">
+    準備好出發了嗎？如有任何報名或行程相關疑問，歡迎隨時與我們聯繫。
+  </p>
+
+</main>
+
+<footer>
+  <strong>鯨夏藝起看海去・新興志工墾丁行</strong><br>
+  高雄市政府警察局新興分局 防治組 ・ 2026.06.26
+</footer>
+
+</body>
+</html>
