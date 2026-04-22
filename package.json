@@ -1,0 +1,20 @@
+{
+  "name": "whale-summer-trip",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test tests/smoke.spec.js",
+    "test:a11y": "playwright test tests/a11y.spec.js",
+    "test:visual": "playwright test tests/visual.spec.js",
+    "test:update-snapshots": "playwright test tests/visual.spec.js --update-snapshots",
+    "validate:html": "html-validate index.html"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.1",
+    "@playwright/test": "^1.49.1",
+    "html-validate": "^9.9.0",
+    "serve": "^14.2.4"
+  }
+}
